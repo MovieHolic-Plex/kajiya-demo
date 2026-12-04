@@ -1,0 +1,18 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  test:
+    # The only change needed to run on Kajiya:
+    runs-on: kajiya-2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun test
+      - name: runner info
+        run: |
+          echo "runner: $RUNNER_NAME"
+          nproc && free -m | head -2
+          grep -m1 "model name" /proc/cpuinfo
